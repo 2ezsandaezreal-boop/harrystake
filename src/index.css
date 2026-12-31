@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.45);
+  color: #fff;
+}
+@layer base {
+  :root {
+    /* XHARRY "ghoul": ink-black base, silver primary, ghost-white accent */
+    --background: 220 14% 3%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 10% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 10% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 216 16% 80%;
+    --primary-foreground: 220 14% 4%;
+    --primary-glow: 0 0% 100%;
+
+    --secondary: 210 20% 92%;
+    --secondary-foreground: 220 14% 4%;
+    --secondary-glow: 0 0% 100%;
+
+    --muted: 220 6% 14%;
+    --muted-foreground: 220 5% 62%;
+
+    --accent: 210 20% 92%;
+    --accent-foreground: 220 14% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 6% 18%;
+    --input: 220 6% 16%;
+    --ring: 216 16% 80%;
+
+    --radius: 0.85rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    --gradient-card: linear-gradient(135deg, hsl(220 10% 7% / 0.8), hsl(220 10% 10% / 0.8));
+
+    /* Time-of-day background (set by useDaytime). Night is the default. */
+    --sky-top: 220 14% 3%;
+    --sky-mid: 220 12% 5%;
+    --sky-bottom: 220 14% 3%;
+    --sky-blob: 271 81% 56%;
+    --gradient-hero: linear-gradient(180deg, hsl(var(--sky-top)) 0%, hsl(var(--sky-mid)) 50%, hsl(var(--sky-bottom)) 100%);
+  }
+
+  /* All periods stay dark so the white text keeps its contrast. */
+  :root[data-daytime="dawn"] {
+    --sky-top: 262 35% 10%;
+    --sky-mid: 330 30% 9%;
+    --sky-bottom: 20 40% 7%;
+    --sky-blob: 330 80% 60%;
+  }
+
+  :root[data-daytime="day"] {
+    --sky-top: 205 55% 12%;
+    --sky-mid: 212 45% 8%;
+    --sky-bottom: 220 30% 5%;
+    --sky-blob: 199 89% 55%;
+  }
+
+  :root[data-daytime="dusk"] {
+    --sky-top: 25 55% 9%;
+    --sky-mid: 345 35% 8%;
+    --sky-bottom: 265 30% 5%;
+    --sky-blob: 25 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+body {
+  @apply bg-background font-sans text-foreground antialiased overflow-x-hidden;
+  min-height: 100vh;
+  background: var(--gradient-hero);
+  background-attachment: fixed;
+}
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-glow));
+  }
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 72px;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
